@@ -39,14 +39,21 @@ Të gjitha emrat dhe të dhënat në shembull janë fiktive. Mos vendos fjalëka
 
 
 
-[Kliko këtu për ta hapur webfaqen](https://theprofessor-cmd.github.io/Garat-e-shkoll-s-Ekipet-dhe-Rezultatet/)
+## 📸 Screenshot-et e projektit
+
+### Faqja kryesore
+![Faqja kryesore](Screenshot%202026-12-20%20122817.png)
+
+### Ekipet dhe garat
+![Ekipet dhe garat](Screenshot%202026-12-20%20122840.png)
+
+### Rezultatet
+![Rezultatet](Screenshot%202026-12-20%20122909.png)
+
+## 🌐 Linku i webfaqes
+
+[Hape webfaqen time këtu](https://theprofessor-cmd.github.io/Garat-e-shkoll-s-Ekipet-dhe-Rezultatet/)
 
 ## 📁 GitHub Repository
 
 [Kliko këtu për ta parë kodin e projektit](https://github.com/theprofessor-cmd/Garat-e-shkoll-s-Ekipet-dhe-Rezultatet/)
-
-## 📸 Screenshot-et e projektit
-
-### Ekipet dhe garat
-
-### Rezultatet
