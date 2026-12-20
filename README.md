@@ -35,3 +35,20 @@ IA është përdorur si ndihmë për strukturimin e projektit, shembujt e kodit 
 
 ## Privatësia dhe siguria
 Të gjitha emrat dhe të dhënat në shembull janë fiktive. Mos vendos fjalëkalime, çelësa API ose të dhëna personale reale në repository publik.
+🌐 Linku i projektit
+
+Webfaqja është publikuar me GitHub Pages:
+
+Hape webfaqen këtu
+
+📸 Screenshot-et e projektit
+
+Faqja kryesore
+
+
+
+Ekipet dhe garat
+
+
+
+Rezultatet
