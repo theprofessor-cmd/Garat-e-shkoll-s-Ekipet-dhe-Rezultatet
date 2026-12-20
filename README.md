@@ -42,7 +42,7 @@ Të gjitha emrat dhe të dhënat në shembull janë fiktive. Mos vendos fjalëka
 ## 📸 Screenshot-et e projektit
 
 ### Faqja kryesore
-![Faqja kryesore](Screenshot%202026-12-20%20122817.png)
+![Faqja kryesore](Screenshot%202026-12-20%20122301.png)
 
 ### Ekipet dhe garat
 ![Ekipet dhe garat](Screenshot%202026-12-20%20122840.png)
