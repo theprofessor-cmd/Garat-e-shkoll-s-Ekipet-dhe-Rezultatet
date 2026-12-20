@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aplikacion demonstrues për garat e shkollës, ekipet dhe rezultatet.">
+  <title>Garat e Shkollës | Ekipet dhe Rezultatet</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#kryefaqja"><span class="brand-mark">GS</span><span>Garat e Shkollës<small>Ekipet &amp; Rezultatet</small></span></a>
+      <nav aria-label="Navigimi kryesor">
+        <a href="#garat">Garat</a><a href="#ekipet">Ekipet</a><a href="#rezultatet">Rezultatet</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="kryefaqja">
+      <div class="hero-copy">
+        <p class="eyebrow">PLATFORMA E GARAVE SHKOLLORE</p>
+        <h1>Talenti bashkon.<br><span>Gara frymëzon.</span></h1>
+        <p>Menaxho garat, ekipet dhe rezultatet në një vend të vetëm. Të gjitha të dhënat në këtë demonstrim janë fiktive.</p>
+        <a class="primary-link" href="#paneli">Hap panelin <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-art" aria-label="Ilustrim dekorativ i një kupe">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="trophy">🏆</div><div class="hero-tag">X-5 · 2026</div>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Statistikat">
+      <article class="stat-card"><span class="stat-icon">🏅</span><p>Gara aktive</p><strong id="statCompetitions">0</strong></article>
+      <article class="stat-card"><span class="stat-icon">👥</span><p>Ekipe</p><strong id="statTeams">0</strong></article>
+      <article class="stat-card"><span class="stat-icon">📋</span><p>Pjesëmarrje</p><strong id="statParticipations">0</strong></article>
+      <article class="stat-card"><span class="stat-icon">⭐</span><p>Rezultate</p><strong id="statResults">0</strong></article>
+    </section>
+
+    <section class="section" id="garat">
+      <div class="section-heading"><div><p class="eyebrow">KALENDAR</p><h2>Garat shkollore</h2></div><p>Aktivitetet e planifikuara</p></div>
+      <div class="competition-grid" id="competitionCards"></div>
+    </section>
+
+    <section class="section" id="paneli">
+      <div class="section-heading"><div><p class="eyebrow">MENAXHIMI</p><h2>Paneli i administratorit</h2></div><span class="demo-label">DEMO · PA FJALËKALIM REAL</span></div>
+      <div class="notice">Ky është projekt demonstrues për shkollë. Të dhënat ruhen në këtë shfletues përmes localStorage; nuk ka server ose llogari reale.</div>
+      <div class="tabs" role="tablist" aria-label="Zgjedh modulin">
+        <button class="tab active" type="button" data-tab="teams">Ekipet</button>
+        <button class="tab" type="button" data-tab="competitions">Garat</button>
+        <button class="tab" type="button" data-tab="participations">Pjesëmarrjet</button>
+        <button class="tab" type="button" data-tab="results">Rezultatet</button>
+      </div>
+
+      <div class="management-layout">
+        <form id="dataForm" class="form-card" novalidate>
+          <h3 id="formTitle">Shto ekip</h3>
+          <div id="formFields"></div>
+          <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+          <div class="form-actions"><button class="button button-primary" type="submit" id="saveButton">Ruaj</button><button class="button button-light" type="button" id="cancelEdit" hidden>Anulo</button></div>
+        </form>
+        <div class="table-card">
+          <div class="table-toolbar"><div><h3 id="listTitle">Lista e ekipeve</h3><p id="listDescription">Menaxho ekipet pjesëmarrëse.</p></div><input id="searchInput" type="search" placeholder="Kërko..." aria-label="Kërko në listë"></div>
+          <div class="table-wrap"><table><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div>
+          <p class="empty-state" id="emptyState" hidden>Nuk u gjet asnjë e dhënë.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ekipet">
+      <div class="section-heading"><div><p class="eyebrow">PËRFAQËSUESIT</p><h2>Ekipet pjesëmarrëse</h2></div><p>Shembuj me të dhëna fiktive</p></div>
+      <div class="team-strip" id="teamCards"></div>
+    </section>
+
+    <section class="section results-section" id="rezultatet">
+      <div class="section-heading"><div><p class="eyebrow">REZULTATET</p><h2>Renditja aktuale</h2></div><p>Pikët sipas rezultateve të regjistruara</p></div>
+      <div class="leaderboard" id="leaderboard"></div>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><p>© 2026 · Projekti shkollor X-5</p><p>Të dhënat janë fiktive · HTML, CSS &amp; JavaScript</p></div></footer>
+</body>
+</html>
