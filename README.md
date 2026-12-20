@@ -20,7 +20,7 @@ Projekt individual për klasën X-5. Aplikacion demonstrues për organizimin e g
 `database/schema.sql` dhe `database/seed.sql` janë skema dhe të dhëna shembull për MySQL. Ekzekutohen veçmas në phpMyAdmin. Versioni publik në GitHub Pages nuk lidhet drejtpërdrejt me MySQL, sepse GitHub Pages shërben faqe statike. Në këtë projekt, aplikacioni përdor `localStorage`.
 
 ## Publikimi në GitHub Pages
-1. Krijo repository publik me emrin `projekti-x5-garat`.
+1. Krijo repository publik me emrin `Garat-e-shkoll-s-Ekipet-dhe-Rezultatet`.
 2. Ngarko të gjithë përmbajtjen e këtij folderi në repository.
 3. Hape **Settings → Pages**.
 4. Te **Build and deployment**, zgjidh **Deploy from a branch**.
