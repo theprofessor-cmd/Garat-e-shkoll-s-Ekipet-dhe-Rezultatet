@@ -57,3 +57,13 @@ Të gjitha emrat dhe të dhënat në shembull janë fiktive. Mos vendos fjalëka
 ## 📁 GitHub Repository
 
 [Kliko këtu për ta parë kodin e projektit](https://github.com/theprofessor-cmd/Garat-e-shkoll-s-Ekipet-dhe-Rezultatet/)
+## Përfundimi i projektit
+
+Projekti demonstron organizimin e garave shkollore,
+menaxhimin e ekipeve, pjesëmarrjeve dhe rezultateve.
+
+Gjatë zhvillimit janë përdorur HTML, CSS dhe JavaScript.
+Janë përgatitur edhe skedarët SQL për databazën MySQL.
+
+Projekti është publikuar në GitHub Pages dhe mund të
+hapet përmes lidhjes së publikuar më lart.
