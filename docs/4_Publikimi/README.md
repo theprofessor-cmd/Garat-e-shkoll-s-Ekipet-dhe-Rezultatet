@@ -9,7 +9,7 @@
 - Sigurohu që README përshkruan projektin dhe përdorimin e IA-së.
 
 ## Publikimi në GitHub Pages
-1. Krijo repository publik `projekti-x5-garat`.
+1. Garat-e-shkoll-s-Ekipet-dhe-Rezultatet.
 2. Ngarko skedarët dhe folderët në root të repository-t.
 3. Shko te Settings → Pages.
 4. Te Source zgjidh Deploy from a branch.
@@ -27,11 +27,16 @@
 GitHub Pages publikon HTML/CSS/JavaScript statik. Nuk ekzekuton PHP dhe nuk ofron MySQL. SQL në këtë projekt është model databaze që testohet veçmas në MySQL/phpMyAdmin; aplikacioni publik përdor localStorage.
 
 ## Lista e kontrollit
-- [ ] GitHub Pages hapet pa gabime.
-- [ ] Shtimi, shfaqja, ndryshimi dhe fshirja funksionojnë.
-- [ ] Kërkimi, statistikat dhe validimi funksionojnë.
-- [ ] Të dhënat mbeten pas rifreskimit.
-- [ ] ERD, schema.sql dhe seed.sql janë në repository.
-- [ ] Janë dokumentuar 10 test cases dhe matrica.
-- [ ] README, dokumenti i Bazave dhe plani i publikimit janë të plotë.
-- [ ] Janë bërë së paku 10 commit-e reale.
+
+- [x] GitHub Pages hapet pa gabime.
+- [x] Shtimi dhe shfaqja e ekipeve funksionojnë.
+- [x] Të dhënat mbeten pas rifreskimit.
+- [x] ERD, schema.sql dhe seed.sql janë në repository.
+- [x] Janë dokumentuar 10 test cases dhe matrica.
+- [x] README, dokumenti i Bazave dhe plani i publikimit janë të plotë.
+- [x] Janë bërë së paku 10 commit-e reale.
+
+- [ ] Ndryshimi dhe fshirja e ekipeve janë testuar.
+- [ ] Kërkimi, statistikat dhe validimi janë testuar.
+- [ ] Faqja është testuar edhe në telefon.
+- [ ] Console me F12 është kontrolluar.
