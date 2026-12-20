@@ -42,6 +42,11 @@ Webfaqja është publikuar me GitHub Pages:
 Hape webfaqen këtu
 
 📸 Screenshot-et e projektit
+## Screenshot-et e projektit
+
+![Faqja kryesore](screenshots/faqja-kryesore.png)
+![Ekipet](screenshots/ekipet.png)
+![Rezultatet](screenshots/rezultatet.png)
 
 Faqja kryesore
 
