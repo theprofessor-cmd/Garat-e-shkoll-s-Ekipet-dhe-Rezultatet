@@ -37,23 +37,16 @@ IA është përdorur si ndihmë për strukturimin e projektit, shembujt e kodit 
 Të gjitha emrat dhe të dhënat në shembull janë fiktive. Mos vendos fjalëkalime, çelësa API ose të dhëna personale reale në repository publik.
 🌐 Linku i projektit
 
-Webfaqja është publikuar me GitHub Pages:
-
-Hape webfaqen këtu
-
-📸 Screenshot-et e projektit
-## Screenshot-et e projektit
-
-![Faqja kryesore](screenshots/faqja-kryesore.png)
-![Ekipet](screenshots/ekipet.png)
-![Rezultatet](screenshots/rezultatet.png)
-
-Faqja kryesore
 
 
+[Kliko këtu për ta hapur webfaqen](https://theprofessor-cmd.github.io/Garat-e-shkoll-s-Ekipet-dhe-Rezultatet/)
 
-Ekipet dhe garat
+## 📁 GitHub Repository
 
+[Kliko këtu për ta parë kodin e projektit](https://github.com/theprofessor-cmd/Garat-e-shkoll-s-Ekipet-dhe-Rezultatet/)
 
+## 📸 Screenshot-et e projektit
 
-Rezultatet
+### Ekipet dhe garat
+
+### Rezultatet
