@@ -1,4 +1,22 @@
-.vscode/
-.DS_Store
+Sistemi operativ Windows
+
 Thumbs.db
+Desktop.ini
+
+Visual Studio Code
+
+.vscode/
+
+Skedarë të përkohshëm
+
+*.tmp
 *.log
+
+Skedarë rezervë
+
+*.bak
+*.old
+
+Skedarë të sistemit
+
+.DS_Store
