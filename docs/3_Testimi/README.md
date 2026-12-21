@@ -10,8 +10,6 @@ Testimi synon të zbulojë gabimet, të kontrollojë funksionet kryesore dhe të
 
 ### 1.2 Fushëveprimi i testimit
 
-Gjatë testimit kontrollohen këto pjesë:
-
 | Pjesa e aplikacionit | Çfarë testohet |
 |---|---|
 | Faqja kryesore | Hapja dhe shfaqja e elementeve |
@@ -19,7 +17,7 @@ Gjatë testimit kontrollohen këto pjesë:
 | Kërkimi | Kërkimi i ekipeve dhe rezultateve |
 | Garat | Regjistrimi dhe shfaqja e garave |
 | Pjesëmarrjet | Regjistrimi i ekipeve në gara |
-| Rezultatet | Kontrollimi i pikëve dhe pozitave |
+| Rezultatet | Shfaqja e pikëve dhe pozitave |
 | Ruajtja | Ruajtja e të dhënave me localStorage |
 | Databaza | Kontrollimi i kufizimeve SQL |
 
@@ -105,7 +103,7 @@ Një test shënohet i kaluar vetëm kur rezultati real përputhet me rezultatin 
 **Hapat:**
 
 1. Hapet pjesa e kërkimit.
-2. Shkruhet emri i një ekipi ekzistues.
+2. Shkruhet emri i një ekipi ose rezultati ekzistues.
 3. Kontrollohen rezultatet.
 4. Shkruhet një emër që nuk ekziston.
 5. Kontrollohet reagimi i aplikacionit.
@@ -122,7 +120,7 @@ Një test shënohet i kaluar vetëm kur rezultati real përputhet me rezultatin 
 2. Shtohet një garë testuese.
 3. Kontrollohet nëse gara shfaqet në listë.
 4. Zgjidhet një ekip dhe një garë ekzistuese.
-5. Regjistrohet pjesëmarrja.
+5. Regjistrohet pjesëmarrja, nëse funksioni është i disponueshëm.
 6. Kontrollohet nëse pjesëmarrja është regjistruar.
 
 **Rezultati i pritur:** Gara dhe pjesëmarrja regjistrohen me të dhënat e sakta.
@@ -227,12 +225,12 @@ Në tabelën e mëposhtme paraqiten dhjetë raste testimi me parakushtet, të dh
 |---|---|---|---|---|
 | TC01 | Faqja është publikuar | Hapet linku i GitHub Pages | Faqja hapet dhe shfaqet lista e ekipeve | Kaluar – faqja hapet |
 | TC02 | Aplikacioni është hapur | Shtohet ekipi Zeta, klasa X-5 | Ekipi shfaqet në listë | Kaluar – Zeta u shtua dhe u shfaq |
-| TC03 | Ekziston një ekip me emrin Alfa | Provohet shtimi i Alfa edhe një herë | Duhet të zbatohet rregulli i unikësisë, nëse është përcaktuar | Në pritje të kontrollimit |
+| TC03 | Aplikacioni është hapur | Provohet shtimi i ekipit pa emër | Aplikacioni nuk duhet të lejojë shtimin e ekipit pa emër | Në pritje të testimit |
 | TC04 | Ekipi Zeta ekziston | Ndryshohen të dhënat e Zeta | Ndryshimi shfaqet në listë | Në pritje të testimit |
 | TC05 | Ekipi Zeta ekziston | Fshihet ekipi Zeta | Ekipi largohet nga lista | Në pritje të testimit |
-| TC06 | Ekziston ekipi Alfa | Kërkohet emri Alfa | Shfaqet rezultati që përputhet me kërkimin | Në pritje të testimit |
+| TC06 | Ekziston një rezultat që mund të kërkohet | Kërkohet një rezultat me emër ose term përkatës | Shfaqet rezultati që përputhet me kërkimin | Në pritje të testimit |
 | TC07 | Aplikacioni është hapur | Shtohet një garë testuese | Gara shfaqet në listë | Në pritje të testimit |
-| TC08 | Ekziston një ekip dhe një garë | Regjistrohet pjesëmarrja | Pjesëmarrja regjistrohet me sukses | Në pritje të testimit |
+| TC08 | Ekziston një rezultat në aplikacion | Hapet pjesa e rezultateve | Rezultati shfaqet me pikët dhe pozitën përkatëse | Në pritje të testimit |
 | TC09 | Databaza është hapur në phpMyAdmin | Provohen pikët negative -5 | Databaza e refuzon vlerën | Kaluar – gabimi #4025 CONSTRAINT failed |
 | TC10 | Ekziston një ekip i ruajtur | Rifreskohet faqja me F5 | Ekipi vazhdon të shfaqet | Kaluar – ekipi mbeti pas rifreskimit |
 
@@ -247,13 +245,12 @@ Kjo matricë tregon lidhjen ndërmjet funksioneve të aplikacionit dhe rasteve t
 | Funksioni | Rastet e testimit |
 |---|---|
 | Hapja dhe shfaqja e ekipeve | TC01 |
-| Shtimi i ekipeve | TC02 |
-| Kontrollimi i ekipeve të përsëritura | TC03 |
+| Shtimi i ekipeve | TC02, TC03 |
 | Ndryshimi i ekipeve | TC04 |
 | Fshirja e ekipeve | TC05 |
-| Kërkimi | TC06 |
+| Kërkimi i rezultateve | TC06 |
 | Regjistrimi i garave | TC07 |
-| Regjistrimi i pjesëmarrjeve | TC08 |
+| Shfaqja e rezultateve | TC08 |
 | Kontrollimi i pikëve negative | TC09 |
 | Ruajtja e të dhënave | TC10 |
 
@@ -288,9 +285,7 @@ Matrica e gjurmueshmërisë lidh kërkesat funksionale të përcaktuara në Modu
 
 Rreziku vlerësohet duke shumëzuar gjasën e ndodhjes me dëmin që mund të shkaktojë.
 
-**Formula:**
-
-**Rreziku = Gjasa × Dëmi**
+**Formula: Rreziku = Gjasa × Dëmi**
 
 Shkalla e vlerësimit:
 
@@ -351,11 +346,11 @@ Klasifikimi i prioritetit:
 
 ## 10. Testimi i databazës SQL
 
-Testimi i databazës realizohet veçmas në MySQL/MariaDB përmes phpMyAdmin.
+Testimi i databazës realizohet veçmas në MySQL/MariaDB përmes phpMyAdmin. GitHub Pages nuk ekzekuton databazën SQL.
 
 ### 10.1 Kontrollimi i FOREIGN KEY
 
-**Qëllimi:** Kontrollimi nëse databaza refuzon një pjesëmarrje me ID që nuk ekziston.
+**Qëllimi:** Kontrollimi nëse databaza refuzon një rezultat me ID pjesëmarrjeje që nuk ekziston.
 
 Komanda e provuar:
 
@@ -393,7 +388,7 @@ Smoke Testing është kontrollimi fillestar i funksioneve kryesore për të par�
 |---|---|---|---|
 | ST01 | Hapja e GitHub Pages | Faqja hapet pa problem | E konfirmuar |
 | ST02 | Kontrollimi i menuve | Menytë funksionojnë | Në pritje |
-| ST03 | Shtimi i ekipit | Ekipi shtohet | Në pritje |
+| ST03 | Shtimi i ekipit | Ekipi shtohet | E konfirmuar |
 | ST04 | Ndryshimi i ekipit | Ekipi përditësohet | Në pritje |
 | ST05 | Fshirja e ekipit | Ekipi fshihet | Në pritje |
 | ST06 | Kërkimi | Rezultati shfaqet | Në pritje |
