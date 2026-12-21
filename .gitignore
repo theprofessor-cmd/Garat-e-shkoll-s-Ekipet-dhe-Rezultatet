@@ -1,22 +1,17 @@
-Sistemi operativ Windows
-
+# Sistemi operativ Windows
 Thumbs.db
 Desktop.ini
 
-Visual Studio Code
-
+# Visual Studio Code
 .vscode/
 
-Skedare te perkohshem
-
+# Skedarë të përkohshëm
 *.tmp
 *.log
 
-Skedare rezerve
-
+# Skedarë rezervë
 *.bak
 *.old
 
-Skedare te sistemit
-
+# Skedarë të sistemit
 .DS_Store
