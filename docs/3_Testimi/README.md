@@ -2,53 +2,49 @@
 
 ## 1. Plani i testimit
 
-### 1.1 Qëllimi
+### 1.1 Qëllimi i testimit
 
-Qëllimi i testimit është të kontrollohet nëse aplikacioni “Garat e Shkollës – Ekipet dhe Rezultatet” funksionon sipas kërkesave të përcaktuara.
+Qëllimi i testimit është të kontrollohet nëse aplikacioni “Garat e Shkollës – Ekipet dhe Rezultatet” funksionon sipas kërkesave të përcaktuara në modulet paraprake.
 
-Testohen:
-- Hapja dhe shfaqja e faqes.
-- Shtimi, ndryshimi dhe fshirja e ekipeve.
-- Kërkimi i ekipeve.
-- Shtimi i garave dhe pjesëmarrjeve.
-- Validimi i të dhënave.
-- Ruajtja e të dhënave me localStorage.
-- Kufizimet e databazës SQL.
-- Gabimet në Google Chrome Console.
+Testimi synon të zbulojë gabimet, të kontrollojë funksionet kryesore dhe të sigurojë që aplikacioni është i përdorshëm dhe funksionon siç duhet.
 
-### 1.2 Fushëveprimi
+### 1.2 Fushëveprimi i testimit
 
-| Pjesa | Çfarë testohet |
+Gjatë testimit kontrollohen këto pjesë:
+
+| Pjesa e aplikacionit | Çfarë testohet |
 |---|---|
 | Faqja kryesore | Hapja dhe shfaqja e elementeve |
-| Ekipet | Shtimi, ndryshimi dhe fshirja |
-| Kërkimi | Gjetja e ekipeve |
-| Garat | Shtimi i garave |
+| Ekipet | Shfaqja, shtimi, ndryshimi dhe fshirja |
+| Kërkimi | Kërkimi i ekipeve dhe rezultateve |
+| Garat | Regjistrimi dhe shfaqja e garave |
 | Pjesëmarrjet | Regjistrimi i ekipeve në gara |
 | Rezultatet | Kontrollimi i pikëve dhe pozitave |
-| Ruajtja | Ruajtja me localStorage |
-| Databaza | Kufizimet PRIMARY KEY, FOREIGN KEY dhe CHECK |
+| Ruajtja | Ruajtja e të dhënave me localStorage |
+| Databaza | Kontrollimi i kufizimeve SQL |
 
 ### 1.3 Mjedisi i testimit
 
-| Pajisja/programi | Përdorimi |
+| Elementi | Përshkrimi |
 |---|---|
-| Kompjuteri | Ekzekutimi i aplikacionit |
-| Visual Studio Code | Kontrollimi dhe ndryshimi i kodit |
-| Google Chrome | Hapja dhe testimi i faqes |
-| Developer Tools (F12) | Kontrollimi i gabimeve në Console |
-| GitHub Pages | Testimi i versionit të publikuar |
-| phpMyAdmin | Testimi i databazës MySQL/MariaDB |
+| Sistemi operativ | Windows |
+| Redaktori i kodit | Visual Studio Code |
+| Shfletuesi | Google Chrome |
+| Gjuhët programuese | HTML, CSS, JavaScript |
+| Developer Tools | Google Chrome – F12 |
+| Databaza | MySQL/MariaDB |
+| Mjeti për databazë | phpMyAdmin |
+| Platforma e publikimit | GitHub Pages |
 
 ### 1.4 Të dhënat e testimit
 
-Përdoren të dhëna demonstrimi, jo të dhëna personale.
+Për testim përdoren të dhëna demonstrimi dhe jo të dhëna personale.
 
-| Të dhënat | Shembulli |
+| Të dhënat | Vlera e testimit |
 |---|---|
 | Emri i ekipit | Zeta |
 | Klasa | X-5 |
-| Përshkrimi | Ekip demonstrues |
+| Emri për kërkim | Alfa |
 | Emri i garës | Gara testuese |
 | Kategoria | Sport |
 | Pikët pozitive | 50 |
@@ -61,64 +57,73 @@ Përdoren të dhëna demonstrimi, jo të dhëna personale.
 | Faza | Aktiviteti |
 |---|---|
 | Para testimit | Përgatitja e të dhënave dhe hapja e aplikacionit |
-| Gjatë testimit | Testimi i funksioneve dhe validimit |
-| Pas testimit | Kontrollimi i rezultateve dhe gabimeve |
-| Para publikimit | Smoke test në GitHub Pages |
-| Pas publikimit | Kontrollimi i faqes online |
+| Testimi fillestar | Kontrollimi i hapjes dhe shfaqjes së faqes |
+| Testimi funksional | Kontrollimi i ekipeve, garave dhe rezultateve |
+| Testimi i validimit | Kontrollimi i të dhënave të vlefshme dhe të pavlefshme |
+| Testimi i databazës | Kontrollimi i kufizimeve SQL |
+| Testimi pas publikimit | Kontrollimi i versionit në GitHub Pages |
+| Pas testimit | Dokumentimi i rezultateve dhe problemeve |
 
 ### 1.6 Kriteret e suksesit
 
 Testimi konsiderohet i suksesshëm kur:
-- Faqja hapet pa gabime.
+
+- Faqja hapet pa probleme.
 - Funksionet kryesore punojnë sipas kërkesave.
-- Të dhënat e pavlefshme refuzohen.
+- Të dhënat e pavlefshme refuzohen kur ekziston kufizimi përkatës.
 - Të dhënat ruhen pas rifreskimit.
-- Nuk shfaqen gabime të papritura në Console.
+- Nuk shfaqen gabime që pengojnë përdorimin e aplikacionit.
 - Kufizimet e databazës respektohen.
 
 Një test shënohet i kaluar vetëm kur rezultati real përputhet me rezultatin e pritur.
+
+---
 
 ## 2. Skenarët e testimit
 
 ### Skenari 1 – Menaxhimi i ekipeve (CRUD)
 
-**Qëllimi:** Kontrollimi i shtimit, ndryshimit dhe fshirjes së ekipeve.
+**Qëllimi:** Kontrollimi i shfaqjes, shtimit, ndryshimit dhe fshirjes së ekipeve.
 
-Hapat:
+**Hapat:**
+
 1. Hapet aplikacioni.
-2. Shtohet ekipi Zeta.
-3. Kontrollohet nëse shfaqet në listë.
-4. Ndryshohet klasa e ekipit.
-5. Kontrollohet ndryshimi.
-6. Fshihet ekipi.
-7. Kontrollohet nëse është larguar nga lista.
+2. Kontrollohet lista e ekipeve.
+3. Shtohet një ekip i ri.
+4. Kontrollohet nëse ekipi shfaqet në listë.
+5. Ndryshohen të dhënat e ekipit.
+6. Kontrollohet ndryshimi.
+7. Fshihet ekipi.
+8. Kontrollohet nëse është larguar nga lista.
 
-**Rezultati i pritur:** Ekipi shtohet, ndryshohet dhe fshihet sipas veprimit të përdoruesit.
+**Rezultati i pritur:** Ekipi shfaqet, shtohet, ndryshohet dhe fshihet sipas veprimit të përdoruesit.
 
-### Skenari 2 – Kërkimi i ekipeve
+### Skenari 2 – Kërkimi
 
 **Qëllimi:** Kontrollimi i funksionit të kërkimit.
 
-Hapat:
-1. Hapet pjesa e ekipeve.
+**Hapat:**
+
+1. Hapet pjesa e kërkimit.
 2. Shkruhet emri i një ekipi ekzistues.
 3. Kontrollohen rezultatet.
 4. Shkruhet një emër që nuk ekziston.
 5. Kontrollohet reagimi i aplikacionit.
 
-**Rezultati i pritur:** Shfaqen rezultatet që përputhen me kërkimin.
+**Rezultati i pritur:** Aplikacioni shfaq rezultatet që përputhen me kërkimin.
 
 ### Skenari 3 – Garat dhe pjesëmarrjet
 
-**Qëllimi:** Kontrollimi i krijimit të garave dhe regjistrimit të pjesëmarrjeve.
+**Qëllimi:** Kontrollimi i regjistrimit të garave dhe pjesëmarrjeve.
 
-Hapat:
+**Hapat:**
+
 1. Hapet pjesa e garave.
 2. Shtohet një garë testuese.
-3. Kontrollohet nëse shfaqet në listë.
+3. Kontrollohet nëse gara shfaqet në listë.
 4. Zgjidhet një ekip dhe një garë ekzistuese.
 5. Regjistrohet pjesëmarrja.
-6. Kontrollohet rezultati.
+6. Kontrollohet nëse pjesëmarrja është regjistruar.
 
 **Rezultati i pritur:** Gara dhe pjesëmarrja regjistrohen me të dhënat e sakta.
 
@@ -126,37 +131,52 @@ Hapat:
 
 **Qëllimi:** Kontrollimi i të dhënave të pavlefshme dhe ruajtjes së të dhënave.
 
-Hapat:
+**Hapat:**
+
 1. Provohet shtimi i ekipit pa emër.
-2. Provohet përdorimi i një vlere të pavlefshme.
-3. Kontrollohet nëse aplikacioni e refuzon.
+2. Provohet shtimi i ekipit me vetëm hapësira.
+3. Kontrollohet nëse aplikacioni i refuzon.
 4. Shtohet një ekip me të dhëna të vlefshme.
 5. Rifreskohet faqja me F5.
 6. Kontrollohet nëse ekipi vazhdon të shfaqet.
 
 **Rezultati i pritur:** Të dhënat e pavlefshme refuzohen dhe të dhënat e vlefshme ruhen.
 
+---
+
 ## 3. Rishkrimi i dy kërkesave të paqarta
 
-### Kërkesa 1 – Validimi i emrit të ekipit
+Disa kërkesa duhet të formulohen më qartë në mënyrë që të mund të testohen.
 
-**Formulimi i paqartë:**  
-Aplikacioni duhet të kontrollojë emrin e ekipit.
+### Kërkesa 1 – Shtimi dhe validimi i ekipeve
 
-**Formulimi i përmirësuar:**  
-Aplikacioni nuk duhet të lejojë shtimin e ekipit nëse fusha e emrit është bosh ose përmban vetëm hapësira. Kur përdoruesi vendos një emër të vlefshëm, aplikacioni duhet ta ruajë dhe ta shfaqë ekipin në listë.
+**Formulimi i paqartë:**
 
-**Mënyra e testimit:** Provohet emri bosh, vetëm hapësira dhe një emër i vlefshëm.
+Sistemi duhet të lejojë shtimin e ekipeve.
+
+**Formulimi i përmirësuar:**
+
+Sistemi duhet të lejojë shtimin e një ekipi vetëm kur fusha e emrit përmban së paku një karakter që nuk është hapësirë. Kur të dhënat janë të vlefshme, ekipi duhet të ruhet dhe të shfaqet në listën e ekipeve.
+
+**Mënyra e testimit:**
+
+Provohet shtimi i një ekipi me emër të zbrazët, vetëm me hapësira dhe me emër të vlefshëm.
 
 ### Kërkesa 2 – Ruajtja e të dhënave
 
-**Formulimi i paqartë:**  
-Aplikacioni duhet t'i ruajë të dhënat.
+**Formulimi i paqartë:**
 
-**Formulimi i përmirësuar:**  
-Kur përdoruesi shton ose ndryshon një ekip, aplikacioni duhet t'i ruajë të dhënat në localStorage dhe ato duhet të vazhdojnë të shfaqen pas rifreskimit të faqes në të njëjtin shfletues.
+Sistemi duhet t'i ruajë të dhënat.
 
-**Mënyra e testimit:** Shtohet një ekip, rifreskohet faqja me F5 dhe kontrollohet nëse ekipi vazhdon të shfaqet.
+**Formulimi i përmirësuar:**
+
+Kur një ekip shtohet ose ndryshohet, të dhënat duhet të ruhen në localStorage të shfletuesit dhe të mbeten të disponueshme pas rifreskimit të faqes në të njëjtin shfletues.
+
+**Mënyra e testimit:**
+
+Shtohet një ekip, rifreskohet faqja me F5 dhe kontrollohet nëse ekipi vazhdon të shfaqet.
+
+---
 
 ## 4. Klasat e ekuivalencës
 
@@ -164,17 +184,19 @@ Klasat e ekuivalencës ndajnë të dhënat në grupe të vlefshme dhe të pavlef
 
 | Fusha | Klasa e vlefshme | Klasa e pavlefshme | Shembulli |
 |---|---|---|---|
-| Emri i ekipit | Emër me tekst | Bosh ose vetëm hapësira | Zeta / bosh |
-| Klasa | Vlerë e lejuar | Bosh ose vlerë e palejuar | X-5 / bosh |
+| Emri i ekipit | Emër me karaktere | Bosh ose vetëm hapësira | Zeta / bosh |
+| Klasa | Vlerë e plotësuar dhe e lejuar | Fushë e zbrazët | X-5 / bosh |
 | Pikët | Numër zero ose pozitiv | Numër negativ | 50 / -5 |
 | Kërkimi | Emër që ekziston | Emër që nuk ekziston | Alfa / NukEkziston |
-| ID e pjesëmarrjes | ID ekzistuese | ID joekzistuese | 1 / 99999 |
+| ID e pjesëmarrjes | ID që ekziston | ID që nuk ekziston | 1 / 99999 |
 
-Klasat e ekuivalencës ndihmojnë në testimin e rasteve të ndryshme pa pasur nevojë të provohen të gjitha vlerat e mundshme.
+Këto klasa ndihmojnë në testimin e rasteve të ndryshme pa pasur nevojë të provohen të gjitha vlerat e mundshme.
 
-## 5. Vlerat kufitare
+---
 
-Testimi i vlerave kufitare kontrollon vlerat në kufirin e pranueshëm dhe afër tij.
+## 5. Testimi i vlerave kufitare
+
+Testimi i vlerave kufitare kontrollon sjelljen e sistemit në kufirin e pranimit dhe afër tij.
 
 ### 5.1 Pikët
 
@@ -188,127 +210,152 @@ Testimi i vlerave kufitare kontrollon vlerat në kufirin e pranueshëm dhe afër
 
 | Vlera | Kuptimi | Rezultati i pritur |
 |---|---|---|
-| Bosh | Pa karaktere | Refuzohet |
-| Hapësira | Pa emër të vlefshëm | Refuzohet |
-| A | Një karakter | Kontrollohet validimi |
+| Fushë e zbrazët | Pa karaktere | Refuzohet |
+| Vetëm hapësira | Pa emër të vlefshëm | Refuzohet |
+| A | Një karakter | Pranohet nëse validimi nuk ka kufizim tjetër |
 | Alfa | Emër normal | Pranohet |
 
-**Shënim:** Nuk caktohet kufi maksimal i emrit pa pasur një rregull të tillë në kërkesat e aplikacionit.
+**Shënim:** Nuk caktohet gjatë këtij testimi një gjatësi maksimale e emrit, sepse nuk është specifikuar një kufizim i tillë në kërkesat e projektit.
 
-## 6. Test Cases – Rastet e testimit
+---
 
-Në tabelën e mëposhtme paraqiten dhjetë raste testimi me parakushtet, të dhënat, hapat, rezultatin e pritur dhe rezultatin real.
+## 6. Rastet e testimit (Test Cases)
 
-| ID | Parakushti | Të dhënat dhe hapat | Rezultati i pritur | Rezultati real/statusi |
+Në tabelën e mëposhtme paraqiten dhjetë raste testimi me parakushtet, të dhënat, veprimet dhe rezultatet.
+
+| ID | Parakushti | Veprimi dhe të dhënat | Rezultati i pritur | Rezultati real / Statusi |
 |---|---|---|---|---|
-| TC01 | Faqja është publikuar | Hapet URL-ja e GitHub Pages | Faqja hapet pa gabime | Për t'u verifikuar |
-| TC02 | Aplikacioni është hapur | Shtohet ekipi Zeta, klasa X-5 | Ekipi shfaqet në listë | Kaluar – Ekipi Zeta me klasën X-5 u shtua dhe u shfaq në listë. |
-| TC03 | Ekipi Alfa ekziston | Provohet shtimi i ekipit Alfa edhe një herë | Duhet të zbatohet rregulli i unikësisë, nëse është përcaktuar | Për t'u verifikuar |
-| TC04 | Ekipi Zeta ekziston | Ndryshohet klasa e Zeta | Ndryshimi shfaqet në listë | Për t'u verifikuar |
-| TC05 | Ekipi Zeta ekziston | Fshihet ekipi Zeta | Ekipi largohet nga lista | Për t'u verifikuar |
-| TC06 | Ekziston ekipi Alfa | Kërkohet emri Alfa | Shfaqet ekipi që përputhet | Për t'u verifikuar |
-| TC07 | Aplikacioni është hapur | Shtohet gara Testuese, kategoria Sport dhe klasa X-5 | Gara shfaqet në listë | Për t'u verifikuar |
-| TC08 | Ekziston ekipi dhe gara | Regjistrohet ekipi në garë | Pjesëmarrja regjistrohet | Për t'u verifikuar |
-| TC09 | Databaza është hapur në phpMyAdmin | Provohet futja e pikëve -5 | Kufizimi CHECK e refuzon vlerën negative | Testuar – databaza e refuzoi vlerën negative (#4025). |
-| TC10 | Ekziston një ekip i ruajtur | Rifreskohet faqja me F5 | Ekipi vazhdon të shfaqet | Kaluar – ekipi mbeti pas rifreskimit. |
+| TC01 | Faqja është publikuar | Hapet linku i GitHub Pages | Faqja hapet dhe shfaqet lista e ekipeve | Kaluar – faqja hapet |
+| TC02 | Aplikacioni është hapur | Shtohet ekipi Zeta, klasa X-5 | Ekipi shfaqet në listë | Kaluar – Zeta u shtua dhe u shfaq |
+| TC03 | Ekziston një ekip me emrin Alfa | Provohet shtimi i Alfa edhe një herë | Duhet të zbatohet rregulli i unikësisë, nëse është përcaktuar | Në pritje të kontrollimit |
+| TC04 | Ekipi Zeta ekziston | Ndryshohen të dhënat e Zeta | Ndryshimi shfaqet në listë | Në pritje të testimit |
+| TC05 | Ekipi Zeta ekziston | Fshihet ekipi Zeta | Ekipi largohet nga lista | Në pritje të testimit |
+| TC06 | Ekziston ekipi Alfa | Kërkohet emri Alfa | Shfaqet rezultati që përputhet me kërkimin | Në pritje të testimit |
+| TC07 | Aplikacioni është hapur | Shtohet një garë testuese | Gara shfaqet në listë | Në pritje të testimit |
+| TC08 | Ekziston një ekip dhe një garë | Regjistrohet pjesëmarrja | Pjesëmarrja regjistrohet me sukses | Në pritje të testimit |
+| TC09 | Databaza është hapur në phpMyAdmin | Provohen pikët negative -5 | Databaza e refuzon vlerën | Kaluar – gabimi #4025 CONSTRAINT failed |
+| TC10 | Ekziston një ekip i ruajtur | Rifreskohet faqja me F5 | Ekipi vazhdon të shfaqet | Kaluar – ekipi mbeti pas rifreskimit |
 
-**Shënim:** TC02 dhe TC10 janë shënuar të kaluara, ndërsa TC09 është testuar dhe databaza e ka refuzuar vlerën negative. Rastet e tjera duhet të provohen para se të shënohen si të kaluara.
+**Shënim:** Testet në pritje nuk konsiderohen të kaluara derisa të kryhen praktikisht. Rezultati duhet të plotësohet sipas asaj që ndodh realisht.
+
+---
 
 ## 7. Matrica e testimit
 
-| Funksioni | Test Cases |
+Kjo matricë tregon lidhjen ndërmjet funksioneve të aplikacionit dhe rasteve të testimit.
+
+| Funksioni | Rastet e testimit |
 |---|---|
-| Hapja e aplikacionit | TC01 |
+| Hapja dhe shfaqja e ekipeve | TC01 |
 | Shtimi i ekipeve | TC02 |
 | Kontrollimi i ekipeve të përsëritura | TC03 |
 | Ndryshimi i ekipeve | TC04 |
 | Fshirja e ekipeve | TC05 |
-| Kërkimi i ekipeve | TC06 |
-| Shtimi i garave | TC07 |
+| Kërkimi | TC06 |
+| Regjistrimi i garave | TC07 |
 | Regjistrimi i pjesëmarrjeve | TC08 |
-| Validimi i pikëve në SQL | TC09 |
+| Kontrollimi i pikëve negative | TC09 |
 | Ruajtja e të dhënave | TC10 |
+
+---
 
 ## 8. Matrica e gjurmueshmërisë
 
-Matrica e gjurmueshmërisë lidh kërkesat funksionale me rastet e testimit përkatëse.
+Matrica e gjurmueshmërisë lidh kërkesat funksionale të përcaktuara në Modulin 2 me rastet përkatëse të testimit në Modulin 4.
 
-| ID | Kërkesa funksionale | Testet përkatëse |
+| ID | Kërkesa funksionale nga Moduli 2 | Testet përkatëse |
 |---|---|---|
-| FR01 | Aplikacioni duhet të hapë faqen kryesore | TC01 |
-| FR02 | Përdoruesi duhet të mund të shtojë ekipe | TC02 |
-| FR03 | Aplikacioni duhet të kontrollojë ekipet e përsëritura | TC03 |
-| FR04 | Përdoruesi duhet të mund të ndryshojë ekipe | TC04 |
-| FR05 | Përdoruesi duhet të mund të fshijë ekipe | TC05 |
-| FR06 | Përdoruesi duhet të mund të kërkojë ekipe | TC06 |
-| FR07 | Përdoruesi duhet të mund të shtojë gara | TC07 |
-| FR08 | Përdoruesi duhet të mund të regjistrojë pjesëmarrje | TC08 |
-| FR09 | Databaza duhet të refuzojë pikët negative | TC09 |
-| FR10 | Të dhënat e ruajtura duhet të mbeten pas rifreskimit | TC10 |
+| FR01 | Sistemi duhet të mundësojë shfaqjen e ekipeve. | TC01 |
+| FR02 | Sistemi duhet të mundësojë shtimin e ekipeve. | TC02, TC03 |
+| FR03 | Administratori mund të ndryshojë të dhënat e ekipeve. | TC04 |
+| FR04 | Administratori mund të fshijë ekipe. | TC05 |
+| FR05 | Sistemi duhet të mundësojë regjistrimin e garave. | TC07 |
+| FR06 | Sistemi duhet të shfaqë dhe kërkojë rezultatet. | TC06, TC08 |
 
-Këto ID janë identifikues të përdorur në këtë plan testimi. Ato duhet të përputhen me ID-të e kërkesave në Modulin 2, nëse atje janë emërtuar ndryshe.
+### Kontrollet shtesë
 
-## 9. Analiza e rrezikut
+| Kontrolli | Testi | Qëllimi |
+|---|---|---|
+| Ruajtja e të dhënave | TC10 | Kontrollimi i ruajtjes pas rifreskimit |
+| Kufizimi i pikëve | TC09 | Kontrollimi i refuzimit të pikëve negative |
+| Lidhja në databazë | Testi SQL me ID 99999 | Kontrollimi i FOREIGN KEY |
 
-Rreziku llogaritet me formulën:
+**Shënim:** TC09, TC10 dhe testi SQL janë kontrolle shtesë të databazës dhe ruajtjes së të dhënave. Ato nuk paraqiten si kërkesa të reja funksionale në Modulin 2.
 
-**Rreziku = Gjasat × Dëmi**
+---
 
-Përdoret shkalla nga 1 deri në 3:
+## 9. Analiza e rrezikut dhe prioriteti
+
+Rreziku vlerësohet duke shumëzuar gjasën e ndodhjes me dëmin që mund të shkaktojë.
+
+**Formula:**
+
+**Rreziku = Gjasa × Dëmi**
+
+Shkalla e vlerësimit:
 
 - 1 = E ulët
 - 2 = Mesatare
 - 3 = E lartë
 
-Për prioritetet përdoren këto nivele:
-- 1–2: Prioritet i ulët.
-- 3–4: Prioritet mesatar.
-- 6–9: Prioritet i lartë.
+Klasifikimi i prioritetit:
+
+- 1–2 = Prioritet i ulët
+- 3–4 = Prioritet mesatar
+- 6–9 = Prioritet i lartë
 
 ### 9.1 Tabela e rreziqeve
 
-| ID | Rreziku | Gjasat | Dëmi | Rezultati | Prioriteti |
+| ID | Rreziku | Gjasa | Dëmi | Rezultati | Prioriteti |
 |---|---|---:|---:|---:|---|
 | R01 | Humbja e të dhënave lokale | 2 | 3 | 6 | I lartë |
 | R02 | Pranimi i pikëve negative | 2 | 3 | 6 | I lartë |
-| R03 | Pjesëmarrja me ID joekzistuese | 2 | 3 | 6 | I lartë |
-| R04 | Ekipet e përsëritura | 2 | 2 | 4 | Mesatar |
+| R03 | Regjistrimi me ID joekzistuese | 2 | 3 | 6 | I lartë |
+| R04 | Shtimi i ekipeve të përsëritura | 2 | 2 | 4 | Mesatar |
 | R05 | Mosfunksionimi i kërkimit | 2 | 2 | 4 | Mesatar |
-| R06 | Pamja jo e përshtatshme në telefon | 2 | 2 | 4 | Mesatar |
+| R06 | Problemet e paraqitjes në telefon | 2 | 2 | 4 | Mesatar |
 
 ### 9.2 Masat parandaluese
 
 **R01 – Humbja e të dhënave lokale**
-- Prioriteti: I lartë.
-- Masa: Testimi i localStorage pas rifreskimit dhe shmangia e fshirjes së të dhënave të shfletuesit.
 
-**R02 – Pikët negative**
 - Prioriteti: I lartë.
-- Masa: Validimi i pikëve dhe kufizimi SQL CHECK.
+- Masa: Kontrollimi i localStorage pas rifreskimit dhe shmangia e fshirjes së të dhënave të shfletuesit.
 
-**R03 – ID joekzistuese**
+**R02 – Pranimi i pikëve negative**
+
+- Prioriteti: I lartë.
+- Masa: Validimi i pikëve dhe përdorimi i kufizimit SQL CHECK.
+
+**R03 – Regjistrimi me ID joekzistuese**
+
 - Prioriteti: I lartë.
 - Masa: Përdorimi i FOREIGN KEY në databazë.
 
-**R04 – Ekipet e përsëritura**
+**R04 – Shtimi i ekipeve të përsëritura**
+
 - Prioriteti: Mesatar.
 - Masa: Kontrollimi i emrave para ruajtjes, nëse ky është rregull i projektit.
 
-**R05 – Kërkimi**
+**R05 – Mosfunksionimi i kërkimit**
+
 - Prioriteti: Mesatar.
 - Masa: Testimi me emra ekzistues dhe joekzistues.
 
-**R06 – Pamja në telefon**
+**R06 – Problemet e paraqitjes në telefon**
+
 - Prioriteti: Mesatar.
 - Masa: Kontrollimi i aplikacionit në madhësi të ndryshme të ekranit.
 
+---
+
 ## 10. Testimi i databazës SQL
 
-Testimi i databazës bëhet veçmas në MySQL/MariaDB përmes phpMyAdmin.
+Testimi i databazës realizohet veçmas në MySQL/MariaDB përmes phpMyAdmin.
 
-### 10.1 Testimi i FOREIGN KEY
+### 10.1 Kontrollimi i FOREIGN KEY
 
-**Qëllimi:** Kontrollimi nëse databaza refuzon pjesëmarrjen me ID që nuk ekziston.
+**Qëllimi:** Kontrollimi nëse databaza refuzon një pjesëmarrje me ID që nuk ekziston.
 
 Komanda e provuar:
 
@@ -318,45 +365,55 @@ INSERT INTO results
 VALUES (99999, 50, 1, 'Testim i lidhjes');
 ```
 
-**Rezultati real:** Databaza e refuzoi komandën me gabimin `#1452`, që tregon shkeljen e kufizimit FOREIGN KEY.
+**Rezultati real:** Databaza e refuzoi komandën me gabimin:
+
+`#1452 Cannot add or update a child row: a foreign key constraint fails`
 
 **Përfundimi:** Testi kaloi, sepse databaza nuk lejoi lidhjen me një pjesëmarrje që nuk ekziston.
 
-### 10.2 Testimi i pikëve negative
+### 10.2 Kontrollimi i pikëve negative
 
 **Qëllimi:** Kontrollimi nëse databaza refuzon pikët negative.
 
 U provua ruajtja e vlerës `-5` për pikët.
 
-**Rezultati real:** Databaza e refuzoi vlerën me gabimin `#4025 - CONSTRAINT failed`.
+**Rezultati real:** Databaza e refuzoi vlerën me gabimin:
+
+`#4025 CONSTRAINT failed`
 
 **Përfundimi:** Testi kaloi, sepse kufizimi CHECK nuk lejoi pikë negative.
 
-## 11. Smoke Test – Testimi i shpejtë pas publikimit
+---
 
-Smoke test kontrollon funksionet kryesore pas publikimit për t'u siguruar që aplikacioni mund të përdoret.
+## 11. Smoke Testing – Testimi i shpejtë pas publikimit
+
+Smoke Testing është kontrollimi fillestar i funksioneve kryesore për të parë nëse aplikacioni mund të përdoret pas publikimit.
 
 | ID | Kontrolli | Rezultati i pritur | Statusi |
 |---|---|---|---|
-| ST01 | Hapja e GitHub Pages | Faqja hapet | E konfirmuar |
-| ST02 | Kontrollimi i menuve | Menytë funksionojnë | Për t'u verifikuar |
-| ST03 | Shtimi i ekipit | Ekipi shtohet | Për t'u verifikuar |
-| ST04 | Ndryshimi i ekipit | Ekipi përditësohet | Për t'u verifikuar |
-| ST05 | Fshirja e ekipit | Ekipi fshihet | Për t'u verifikuar |
-| ST06 | Kërkimi | Rezultati shfaqet | Për t'u verifikuar |
-| ST07 | Rifreskimi | Të dhënat mbeten | E konfirmuar |
-| ST08 | Console me F12 | Nuk ka gabime JavaScript | Për t'u verifikuar |
+| ST01 | Hapja e GitHub Pages | Faqja hapet pa problem | E konfirmuar |
+| ST02 | Kontrollimi i menuve | Menytë funksionojnë | Në pritje |
+| ST03 | Shtimi i ekipit | Ekipi shtohet | Në pritje |
+| ST04 | Ndryshimi i ekipit | Ekipi përditësohet | Në pritje |
+| ST05 | Fshirja e ekipit | Ekipi fshihet | Në pritje |
+| ST06 | Kërkimi | Rezultati shfaqet | Në pritje |
+| ST07 | Rifreskimi i faqes | Të dhënat mbeten | E konfirmuar |
+| ST08 | Kontrollimi i Console me F12 | Nuk ka gabime JavaScript | Në pritje |
 
-Pas çdo publikimi të ri duhet të përsëritet smoke test.
+Pas çdo publikimi të ri duhet të përsëritet Smoke Testing për të kontrolluar nëse aplikacioni vazhdon të funksionojë.
+
+---
 
 ## 12. Përfundimi
 
 Testimi i aplikacionit “Garat e Shkollës – Ekipet dhe Rezultatet” ndihmon në kontrollimin e funksioneve, validimit të të dhënave dhe ruajtjes së tyre.
 
-Në këtë modul janë përcaktuar qëllimi, fushëveprimi, mjedisi, të dhënat, orari dhe kriteret e suksesit. Janë përgatitur katër skenarë testimi, dhjetë raste testimi, klasat e ekuivalencës, vlerat kufitare dhe matrica e gjurmueshmërisë.
+Në këtë modul janë përcaktuar qëllimi, fushëveprimi, mjedisi, të dhënat, orari dhe kriteret e suksesit. Janë përgatitur katër skenarë testimi, dhjetë raste testimi, klasat e ekuivalencës, vlerat kufitare dhe matricat e testimit dhe gjurmueshmërisë.
 
-Gjithashtu është bërë analiza e rrezikut duke përdorur formulën gjasat × dëmi dhe janë përcaktuar prioritetet.
+Gjithashtu është bërë analiza e rrezikut duke përdorur formulën gjasa × dëmi dhe janë përcaktuar prioritetet dhe masat parandaluese.
 
-Testet SQL kanë treguar se databaza refuzon pjesëmarrjet me ID joekzistuese dhe pikët negative. Është konfirmuar edhe ruajtja e të dhënave pas rifreskimit të faqes.
+Testet praktike të kryera kanë treguar se databaza refuzon pikët negative dhe pjesëmarrjet me ID joekzistuese. Është konfirmuar edhe ruajtja e të dhënave pas rifreskimit të faqes.
+
+Testet e tjera duhet të realizohen dhe rezultatet e tyre të dokumentohen para përfundimit të testimit.
 
 Testimi duhet të përsëritet pas ndryshimeve të rëndësishme për të siguruar funksionimin e saktë të aplikacionit.
