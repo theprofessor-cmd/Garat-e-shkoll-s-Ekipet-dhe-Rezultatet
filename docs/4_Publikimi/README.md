@@ -2,24 +2,30 @@
 
 ## 1. Përshkrimi i publikimit
 
-Projekti **“Garat e Shkollës – Ekipet dhe Rezultatet”** është një aplikacion demonstrues web për organizimin dhe menaxhimin e garave shkollore, ekipeve, pjesëmarrjeve dhe rezultateve.
+Projekti “Garat e Shkollës – Ekipet dhe Rezultatet” është një aplikacion demonstrues web për organizimin dhe menaxhimin e garave shkollore, ekipeve, pjesëmarrjeve dhe rezultateve.
 
 Aplikacioni është zhvilluar me HTML, CSS dhe JavaScript. Kodi ruhet në GitHub, ndërsa faqja publikohet përmes GitHub Pages.
 
-**Repository:**  
+**Repository:**
+
 https://github.com/theprofessor-cmd/Garat-e-shkoll-s-Ekipet-dhe-Rezultatet/
 
-**GitHub Pages:**  
+**GitHub Pages:**
+
 https://theprofessor-cmd.github.io/Garat-e-shkoll-s-Ekipet-dhe-Rezultatet/
 
-### Statusi i publikimit
+### 1.1 Statusi i publikimit
 
-- Platforma: GitHub Pages
-- Dega: `main`
-- Folderi: `/ (root)`
-- Source: `Deploy from a branch`
-- HTTPS: Aktiv
-- Statusi: Faqja është publikuar dhe është e qasshme në internet.
+| Elementi | Konfigurimi |
+|---|---|
+| Platforma | GitHub Pages |
+| Dega | main |
+| Folderi | / (root) |
+| Source | Deploy from a branch |
+| HTTPS | Aktiv |
+| Statusi | Faqja është publikuar dhe është e qasshme në internet |
+
+---
 
 ## 2. Mjediset e projektit
 
@@ -49,21 +55,25 @@ Ky është mjedisi ku aplikacioni është i qasshëm përmes internetit. Për pu
 
 Pas çdo ndryshimi të rëndësishëm kontrollohet nëse faqja hapet dhe nëse funksionet vazhdojnë të punojnë.
 
+---
+
 ## 3. Struktura e projektit
 
 | Skedari ose folderi | Përshkrimi |
 |---|---|
-| `index.html` | Struktura kryesore e faqes |
-| `css/style.css` | Dizajni dhe pamja vizuale |
-| `js/app.js` | Funksionet dhe logjika e aplikacionit |
-| `database/schema.sql` | Struktura e databazës |
-| `database/seed.sql` | Të dhënat fillestare |
-| `docs/` | Dokumentacioni i moduleve |
-| `LICENSE` | Licenca e projektit |
-| `.gitignore` | Skedarët që nuk duhet të ngarkohen |
-| `README.md` | Përshkrimi dhe udhëzimet e projektit |
+| index.html | Struktura kryesore e faqes |
+| css/style.css | Dizajni dhe pamja vizuale |
+| js/app.js | Funksionet dhe logjika e aplikacionit |
+| database/schema.sql | Struktura e databazës |
+| database/seed.sql | Të dhënat fillestare |
+| docs/ | Dokumentacioni i moduleve |
+| LICENSE | Licenca e projektit |
+| .gitignore | Skedarët që nuk duhet të ngarkohen |
+| README.md | Përshkrimi dhe udhëzimet e projektit |
 
 Skedarët janë të organizuar sipas funksionit për të lehtësuar mirëmbajtjen dhe zhvillimin e aplikacionit.
+
+---
 
 ## 4. Hapat e publikimit në GitHub Pages
 
@@ -71,25 +81,28 @@ Skedarët janë të organizuar sipas funksionit për të lehtësuar mirëmbajtje
 2. Ngarkohen skedarët dhe folderët e projektit.
 3. Kontrollohet që `index.html` të jetë në root të repository-t.
 4. Hapet repository në GitHub.
-5. Zgjidhet **Settings**.
-6. Hapet seksioni **Pages**.
-7. Te **Build and deployment** zgjidhet `Deploy from a branch`.
-8. Zgjidhet dega `main`.
-9. Zgjidhet folderi `/ (root)`.
-10. Klikohet **Save**.
+5. Zgjidhet Settings.
+6. Hapet seksioni Pages.
+7. Te Build and deployment zgjidhet Deploy from a branch.
+8. Zgjidhet dega main.
+9. Zgjidhet folderi / (root).
+10. Klikohet Save.
 11. Pritet përfundimi i publikimit.
 12. Hapet URL-ja e GitHub Pages.
-13. Kryhet smoke test për kontrollimin e funksioneve.
+13. Kryhet Smoke Testing për kontrollimin e funksioneve.
 
-### Konfigurimi real
+### 4.1 Konfigurimi real
 
 Projekti është konfiguruar me:
-- Source: `Deploy from a branch`
-- Branch: `main`
-- Folder: `/ (root)`
+
+- Source: Deploy from a branch
+- Branch: main
+- Folder: / (root)
 - HTTPS: Aktiv
 
 Faqja është publikuar dhe është kontrolluar përmes URL-së publike.
+
+---
 
 ## 5. Komponentët e hostimit dhe funksionimi teknik
 
@@ -106,15 +119,17 @@ GitHub Pages përdoret për hostimin e faqes statike.
 | MySQL/MariaDB | Modelimi dhe testimi i databazës |
 | phpMyAdmin | Menaxhimi i databazës |
 
-### Kufizimet teknike
+### 5.1 Kufizimet teknike
 
 GitHub Pages publikon skedarë statikë si HTML, CSS dhe JavaScript. Ai nuk ekzekuton PHP dhe nuk ofron server MySQL për këtë projekt.
 
-Aplikacioni përdor `localStorage` për ruajtjen lokale të të dhënave në shfletues. Të dhënat nuk ndahen automatikisht ndërmjet pajisjeve dhe përdoruesve të ndryshëm.
+Aplikacioni përdor localStorage për ruajtjen lokale të të dhënave në shfletues. Të dhënat nuk ndahen automatikisht ndërmjet pajisjeve dhe përdoruesve të ndryshëm.
 
 Skedarët `schema.sql` dhe `seed.sql` përdoren për modelimin dhe testimin e databazës veçmas në MySQL/MariaDB përmes phpMyAdmin.
 
 Për një version real me shumë përdorues do të nevojitej një backend dhe një databazë në server.
+
+---
 
 ## 6. Siguria dhe privatësia
 
@@ -124,16 +139,18 @@ Gjatë zhvillimit dhe publikimit zbatohen këto masa:
 - Përdoren të dhëna fiktive për demonstrim.
 - Kontrollohen skedarët para ngarkimit në GitHub.
 - Nuk publikohen të dhëna personale të nxënësve.
-- Përdoren kufizime të databazës si `PRIMARY KEY`, `FOREIGN KEY` dhe `CHECK`.
+- Përdoren kufizime të databazës si PRIMARY KEY, FOREIGN KEY dhe CHECK.
 - Të dhënat e përdoruesit shfaqen me metoda si `textContent`.
 - Kontrollohen inputet para ruajtjes.
 - Përdoret `.gitignore` për skedarët e panevojshëm.
 
-### Kufizimet e sigurisë
+### 6.1 Kufizimet e sigurisë
 
-`localStorage` nuk është vend i përshtatshëm për ruajtjen e fjalëkalimeve ose informatave konfidenciale. Të dhënat lokale mund të ndryshohen nga përdoruesi dhe nuk kanë sigurinë e një databaze në server.
+localStorage nuk është vend i përshtatshëm për ruajtjen e fjalëkalimeve ose informatave konfidenciale. Të dhënat lokale mund të ndryshohen nga përdoruesi dhe nuk kanë sigurinë e një databaze në server.
 
 Projekti është demonstrues dhe nuk duhet të përdoret për ruajtjen e informatave private.
+
+---
 
 ## 7. Fazat e zhvillimit të projektit
 
@@ -145,18 +162,20 @@ Projekti është demonstrues dhe nuk duhet të përdoret për ruajtjen e informa
 
 Gjatë zhvillimit përdoren commit-e me përshkrime të qarta për të ruajtur historikun e ndryshimeve.
 
+---
+
 ## 8. Plani i rollback-ut
 
 Rollback do të thotë kthim në një gjendje të mëparshme të projektit në rast se një ndryshim i ri shkakton probleme.
 
-### Hapat
+### 8.1 Hapat e rollback-ut
 
 1. Identifikohet problemi në versionin e publikuar.
 2. Hapet repository në GitHub.
 3. Hapet historiku i commit-eve.
 4. Identifikohet commit-i që ka shkaktuar problemin.
 5. Kontrollohet commit-i i fundit që funksiononte mirë.
-6. Përdoret opsioni **Revert**, nëse është i disponueshëm, për të kthyer ndryshimin problematik.
+6. Përdoret opsioni Revert, nëse është i disponueshëm, për të kthyer ndryshimin problematik.
 7. Nëse nevojitet, rikthehen skedarët në gjendjen e mëparshme.
 8. Krijohet një commit i ri me korrigjimin.
 9. Pritet përditësimi i GitHub Pages.
@@ -166,26 +185,44 @@ Rollback do të thotë kthim në një gjendje të mëparshme të projektit në r
 
 **Qëllimi:** Rikthimi i funksionimit të aplikacionit pa humbur historikun e ndryshimeve.
 
-Rollback-u është plan i dokumentuar dhe nuk duhet të paraqitet si i testuar praktikisht nëse nuk është provuar.
+**Shënim:** Rollback-u është plan i dokumentuar dhe nuk paraqitet si i testuar praktikisht, sepse nuk kemi konfirmuar kryerjen e një prove reale të rollback-ut.
+
+---
 
 ## 9. README dhe dokumentimi
 
-README kryesor duhet të përmbajë:
+README kryesor ndihmon përdoruesit dhe zhvilluesit të kuptojnë projektin dhe mënyrën e përdorimit të tij.
 
-- Emrin dhe përshkrimin e projektit.
-- Qëllimin e aplikacionit.
-- Funksionet kryesore.
-- Teknologjitë e përdorura.
-- Udhëzimet për hapjen në kompjuter.
-- Strukturën e folderëve.
-- Screenshot-et e aplikacionit.
-- Lidhjen e GitHub Pages.
-- Informacionin për databazën dhe skedarët SQL.
-- Deklarimin e përdorimit të inteligjencës artificiale.
-- Autorin e projektit.
-- Informacionin për licencën.
+README.md duhet të përmbajë:
 
-README ndihmon përdoruesit dhe zhvilluesit të kuptojnë projektin dhe mënyrën e përdorimit të tij.
+1. Emrin dhe përshkrimin e projektit.
+2. Qëllimin e aplikacionit.
+3. Funksionet kryesore.
+4. Teknologjitë e përdorura.
+5. Udhëzimet për hapjen në kompjuter.
+6. Strukturën e folderëve.
+7. Screenshot-et e aplikacionit.
+8. Lidhjen e GitHub Pages.
+9. Informacionin për databazën dhe skedarët SQL.
+10. Deklarimin e përdorimit të inteligjencës artificiale.
+11. Autorin e projektit.
+12. Informacionin për licencën.
+
+### 9.1 Udhëzimet për hapjen në kompjuter
+
+1. Shkarkohet repository si ZIP ose klonohet projekti.
+2. Ekstraktohet folderi, nëse është shkarkuar ZIP.
+3. Hapet folderi në Visual Studio Code.
+4. Hapet skedari `index.html` në shfletues.
+5. Kontrollohet nëse CSS dhe JavaScript janë lidhur siç duhet.
+
+### 9.2 Informacioni për databazën
+
+Skedarët `database/schema.sql` dhe `database/seed.sql` përmbajnë strukturën dhe të dhënat fillestare të databazës.
+
+Këta skedarë mund të importohen në MySQL/MariaDB përmes phpMyAdmin. Databaza nuk ekzekutohet drejtpërdrejt nga GitHub Pages.
+
+---
 
 ## 10. Lista e materialeve të jashtme dhe licencave
 
@@ -194,7 +231,7 @@ Materialet e jashtme duhet të dokumentohen bashkë me burimin dhe licencën pë
 | Materiali | Përdorimi | Burimi ose licenca |
 |---|---|---|
 | Kodi HTML, CSS dhe JavaScript | Zhvillimi i aplikacionit | I përgatitur për projektin |
-| Diagrami Flowchart | Paraqitja e logjikës | I krijuar për projektin |
+| Diagrami Flowchart | Paraqitja e logjikës | I krijuar për projektin, nëse është përdorur |
 | Screenshot-et | Dokumentimi i aplikacionit | Të realizuara gjatë punës në projekt |
 | Google Fonts | Fonti i faqes, nëse përdoret | SIL Open Font License (OFL), sipas fontit |
 | Ikona të jashtme | Ikona në ndërfaqe, nëse përdoren | Duhet të shënohet burimi dhe licenca |
@@ -202,81 +239,97 @@ Materialet e jashtme duhet të dokumentohen bashkë me burimin dhe licencën pë
 
 **Shënim:** Duhet të kontrollohet projekti për të përcaktuar nëse janë përdorur Google Fonts, ikona ose fotografi të jashtme. Materialet që nuk janë përdorur nuk duhet të paraqiten si të përdorura.
 
+---
+
 ## 11. Licenca e projektit
 
-Projekti publikohet nën licencën **MIT License**.
+Projekti publikohet nën licencën MIT License.
 
 Skedari `LICENSE` gjendet në root të repository-t dhe përmban kushtet për përdorimin, ndryshimin dhe shpërndarjen e kodit sipas licencës MIT.
 
-Para publikimit kontrollohen:
-- Prania e skedarit `LICENSE`.
+Gjatë kontrollit duhet të verifikohen:
+
+- Prania e skedarit LICENSE.
 - Përmbajtja e licencës.
 - Licencat e materialeve të jashtme.
 - Dokumentimi i burimeve të përdorura.
 
-## 12. Smoke test – Kontrollimi pas publikimit
+Skedari LICENSE është parë në repository dhe është identifikuar si MIT License.
+
+---
+
+## 12. Smoke Testing – Kontrollimi pas publikimit
 
 Pas publikimit kryhet një kontroll i shpejtë për t'u siguruar që faqja dhe funksionet kryesore punojnë.
 
-| ID | Kontrolli | Rezultati i pritur |
-|---|---|---|
-| ST01 | Hapja e URL-së publike | Faqja hapet |
-| ST02 | Kontrollimi i dizajnit | CSS shfaqet si duhet |
-| ST03 | Kontrollimi i menuve | Menytë funksionojnë |
-| ST04 | Shtimi i ekipit | Ekipi shfaqet |
-| ST05 | Ndryshimi i ekipit | Ekipi përditësohet |
-| ST06 | Fshirja e ekipit | Ekipi largohet nga lista |
-| ST07 | Kërkimi | Shfaqen rezultatet |
-| ST08 | Rifreskimi | Të dhënat lokale mbeten |
+| ID | Kontrolli | Rezultati i pritur | Statusi |
+|---|---|---|---|
+| ST01 | Hapja e URL-së publike | Faqja hapet | E konfirmuar |
+| ST02 | Kontrollimi i dizajnit | CSS shfaqet si duhet | Në pritje |
+| ST03 | Kontrollimi i menuve | Menytë funksionojnë | Në pritje |
+| ST04 | Shtimi i ekipit | Ekipi shfaqet | E konfirmuar |
+| ST05 | Ndryshimi i ekipit | Ekipi përditësohet | Në pritje |
+| ST06 | Fshirja e ekipit | Ekipi largohet nga lista | Në pritje |
+| ST07 | Kërkimi | Shfaqen rezultatet | Në pritje |
+| ST08 | Rifreskimi | Të dhënat lokale mbeten | E konfirmuar |
 
-Gjatë smoke test-it kontrollohet edhe Console me F12 për gabime JavaScript.
+Gjatë Smoke Testing duhet të kontrollohet edhe Console me F12 për gabime JavaScript.
+
+**Shënim:** Statusi “E konfirmuar” përdoret vetëm për kontrollet që janë kryer dhe janë konfirmuar praktikisht. Kontrollet e tjera mbeten në pritje deri në testimin e tyre.
+
+---
 
 ## 13. Lista përfundimtare e kontrollit
 
-### Repository dhe dokumentimi
+Kjo listë përdoret para dorëzimit për të kontrolluar nëse të gjitha pjesët e publikimit janë përfunduar.
+
+### 13.1 Repository dhe dokumentimi
 
 - [x] Repository është publikuar në GitHub.
-- [x] README.md është i pranishëm.
-- [x] LICENSE është i pranishëm.
-- [x] .gitignore është i pranishëm.
-- [x] Lidhja e GitHub Pages është dokumentuar.
+- [ ] README.md është kontrolluar dhe përmban të gjitha informacionet e kërkuara.
+- [x] LICENSE është parë në repository.
+- [ ] `.gitignore` është verifikuar në root të repository-t.
+- [ ] Lidhja e GitHub Pages është dokumentuar në README.
 - [ ] Janë verifikuar të gjitha materialet e jashtme dhe licencat.
 - [ ] Janë kontrolluar të gjitha pjesët e README sipas kërkesave të mësimdhënëses.
 
-### Publikimi
+### 13.2 Publikimi
 
 - [x] GitHub Pages është aktiv.
-- [x] Dega e publikimit është `main`.
-- [x] Folderi është `/ (root)`.
+- [x] Dega e publikimit është main.
+- [x] Folderi është / (root).
 - [x] HTTPS është aktiv.
 - [x] Faqja është hapur përmes URL-së publike.
-- [ ] Është kontrolluar faqja në telefon dhe kompjuter.
-- [ ] Është përsëritur smoke test pas ndryshimeve të fundit.
+- [ ] Faqja është kontrolluar në madhësi të ndryshme të ekranit.
+- [ ] Është përsëritur i gjithë Smoke Testing pas ndryshimeve të fundit.
 
-### Siguria dhe mirëmbajtja
+### 13.3 Siguria dhe mirëmbajtja
 
 - [x] Janë përdorur të dhëna fiktive për demonstrim.
 - [x] Janë dokumentuar kufizimet e localStorage.
-- [x] Është dokumentuar siguria.
+- [x] Është dokumentuar siguria dhe privatësia.
 - [x] Është dokumentuar plani i rollback-ut.
 - [ ] Është provuar praktikisht rollback-u në një ndryshim testues.
 
-### Historiku i projektit
+### 13.4 Historiku i projektit
 
 - [x] Janë bërë së paku 10 commit-e, sipas historikut të repository-t.
-- [ ] Është kontrolluar që commit-et kanë përshkrime të qarta.
+- [ ] Është kontrolluar që të gjithë commit-et kanë përshkrime të qarta.
 
-**Shënim:** Shenjat `[x]` tregojnë gjëra të konfirmuara gjatë punës. Pikat `[ ]` duhet të kontrollohen para dorëzimit.
+**Shënim:** Shenjat [x] tregojnë gjëra të konfirmuara gjatë punës. Pikat [ ] duhet të kontrollohen dhe të shënohen vetëm pasi të verifikohen.
+
+---
 
 ## 14. Përfundimi
 
 Publikimi është faza përfundimtare e zhvillimit të aplikacionit. Përmes GitHub Pages, projekti “Garat e Shkollës – Ekipet dhe Rezultatet” është bërë i qasshëm në internet.
 
-Gjatë kësaj faze janë organizuar skedarët e projektit, është konfiguruar publikimi përmes degës `main` dhe folderit `/ (root)`, si dhe janë dokumentuar mjediset e zhvillimit, testimit dhe publikimit.
+Gjatë kësaj faze janë organizuar skedarët e projektit, është konfiguruar publikimi përmes degës main dhe folderit / (root), si dhe janë dokumentuar mjediset e zhvillimit, testimit dhe publikimit.
 
-Gjithashtu janë përfshirë siguria, privatësia, licenca MIT, materialet e jashtme dhe plani i rollback-ut.
+Gjithashtu janë përfshirë siguria, privatësia, licenca MIT, materialet e jashtme, dokumentimi dhe plani i rollback-ut.
 
-Aplikacioni mbetet demonstrues dhe përdor `localStorage` për ruajtjen lokale të të dhënave, ndërsa databaza SQL modelohet dhe testohet veçmas.
+Aplikacioni mbetet demonstrues dhe përdor localStorage për ruajtjen lokale të të dhënave, ndërsa databaza SQL modelohet dhe testohet veçmas.
 
-**Lidhja e aplikacionit:**  
+**Lidhja e aplikacionit:**
+
 https://theprofessor-cmd.github.io/Garat-e-shkoll-s-Ekipet-dhe-Rezultatet/
