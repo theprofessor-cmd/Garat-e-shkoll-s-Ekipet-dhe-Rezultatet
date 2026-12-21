@@ -67,3 +67,12 @@ Janë përgatitur edhe skedarët SQL për databazën MySQL.
 
 Projekti është publikuar në GitHub Pages dhe mund të
 hapet përmes lidhjes së publikuar më lart.
+
+## Licenca dhe materialet e përdorura
+
+Projekti përdor licencën MIT, e cila gjendet në file-in LICENSE.
+
+- Kodi HTML, CSS dhe JavaScript është përgatitur për këtë projekt.
+- Screenshot-et janë realizuar nga projekti.
+- Diagramet e projektit janë përgatitur për dokumentacion.
+- Materialet e jashtme, nëse janë përdorur, duhet të shënohen bashkë me burimin dhe licencën përkatëse.
