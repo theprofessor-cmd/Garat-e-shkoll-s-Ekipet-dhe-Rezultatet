@@ -197,22 +197,22 @@ Testimi i vlerave kufitare kontrollon vlerat në kufirin e pranueshëm dhe afër
 
 ## 6. Test Cases – Rastet e testimit
 
-Në tabelën e mëposhtme paraqiten dhjetë raste testimi me parakushtet, të dhënat, hapat, rezultatin e pritur dhe statusin.
+Në tabelën e mëposhtme paraqiten dhjetë raste testimi me parakushtet, të dhënat, hapat, rezultatin e pritur dhe rezultatin real.
 
 | ID | Parakushti | Të dhënat dhe hapat | Rezultati i pritur | Rezultati real/statusi |
 |---|---|---|---|---|
 | TC01 | Faqja është publikuar | Hapet URL-ja e GitHub Pages | Faqja hapet pa gabime | Për t'u verifikuar |
-| TC02 | Aplikacioni është hapur | Shtohet ekipi Zeta, klasa X-5 | Ekipi shfaqet në listë | Për t'u verifikuar |
+| TC02 | Aplikacioni është hapur | Shtohet ekipi Zeta, klasa X-5 | Ekipi shfaqet në listë | Kaluar – Ekipi Zeta me klasën X-5 u shtua dhe u shfaq në listë. |
 | TC03 | Ekipi Alfa ekziston | Provohet shtimi i ekipit Alfa edhe një herë | Duhet të zbatohet rregulli i unikësisë, nëse është përcaktuar | Për t'u verifikuar |
 | TC04 | Ekipi Zeta ekziston | Ndryshohet klasa e Zeta | Ndryshimi shfaqet në listë | Për t'u verifikuar |
 | TC05 | Ekipi Zeta ekziston | Fshihet ekipi Zeta | Ekipi largohet nga lista | Për t'u verifikuar |
 | TC06 | Ekziston ekipi Alfa | Kërkohet emri Alfa | Shfaqet ekipi që përputhet | Për t'u verifikuar |
-| TC07 | Aplikacioni është hapur | Shtohet Gara testuese, kategoria Sport dhe data | Gara shfaqet në listë | Për t'u verifikuar |
-| TC08 | Ekziston ekip dhe garë | Regjistrohet ekipi në garë | Pjesëmarrja regjistrohet | Për t'u verifikuar |
-| TC09 | Databaza është hapur në phpMyAdmin | Provohen pikët -5 | Kufizimi CHECK e refuzon vlerën | Testuar – refuzuar |
-| TC10 | Ekziston një ekip i ruajtur | Rifreskohet faqja me F5 | Ekipi vazhdon të shfaqet | Testuar – kaluar |
+| TC07 | Aplikacioni është hapur | Shtohet gara Testuese, kategoria Sport dhe klasa X-5 | Gara shfaqet në listë | Për t'u verifikuar |
+| TC08 | Ekziston ekipi dhe gara | Regjistrohet ekipi në garë | Pjesëmarrja regjistrohet | Për t'u verifikuar |
+| TC09 | Databaza është hapur në phpMyAdmin | Provohet futja e pikëve -5 | Kufizimi CHECK e refuzon vlerën negative | Testuar – databaza e refuzoi vlerën negative (#4025). |
+| TC10 | Ekziston një ekip i ruajtur | Rifreskohet faqja me F5 | Ekipi vazhdon të shfaqet | Kaluar – ekipi mbeti pas rifreskimit. |
 
-**Shënim:** TC10 është shënuar i kaluar sepse është provuar që ekipi mbetet pas rifreskimit. TC09 është shënuar i testuar sepse databaza e refuzoi vlerën negative. Rastet e tjera duhet të provohen para se të shënohen si të kaluara.
+**Shënim:** TC02 dhe TC10 janë shënuar të kaluara, ndërsa TC09 është testuar dhe databaza e ka refuzuar vlerën negative. Rastet e tjera duhet të provohen para se të shënohen si të kaluara.
 
 ## 7. Matrica e testimit
 
