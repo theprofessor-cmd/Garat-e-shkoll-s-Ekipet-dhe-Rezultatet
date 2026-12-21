@@ -7,16 +7,16 @@ Visual Studio Code
 
 .vscode/
 
-Skedarë të përkohshëm
+Skedare te perkohshem
 
 *.tmp
 *.log
 
-Skedarë rezervë
+Skedare rezerve
 
 *.bak
 *.old
 
-Skedarë të sistemit
+Skedare te sistemit
 
 .DS_Store
